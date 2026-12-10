@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Merpati Putih Cikarang Permai</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f3f3;
+  color: #171717;
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 22px 20px;
+  border-bottom: 4px solid #b9a36a;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #b9a36a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.brand h2 {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  color: #c9c9c9;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 16px 90px;
+}
+
+.welcome {
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.welcome p {
+  color: #777;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: white;
+  border-radius: 12px;
+  padding: 17px;
+  border: 1px solid #e5e5e5;
+}
+
+.stat small {
+  color: #777;
+  font-size: 12px;
+}
+
+.stat h2 {
+  font-size: 27px;
+  margin-top: 10px;
+}
+
+.stat .symbol {
+  font-size: 21px;
+}
+
+.section-title {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.menu-item {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 19px 14px;
+  text-align: left;
+  cursor: pointer;
+  color: #171717;
+}
+
+.menu-item:active {
+  background: #eee;
+}
+
+.menu-item .symbol {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.menu-item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.menu-item small {
+  color: #888;
+  display: block;
+  margin-top: 6px;
+}
+
+.notice {
+  background: #171717;
+  color: white;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 24px;
+}
+
+.notice p {
+  color: #ccc;
+  font-size: 12px;
+  margin-top: 7px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #999;
+  font-size: 11px;
+}
+
+@media (min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .menu {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">🕊</div>
+    <div>
+      <h2>MERPATI PUTIH</h2>
+      <p>CIKARANG PERMAI</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>Dashboard Pengurus</h1>
+    <p>Selamat datang di sistem administrasi organisasi.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="symbol">👥</span>
+      <small>Total Anggota</small>
+      <h2 id="total">0</h2>
+    </div>
+
+    <div class="stat">
+      <span class="symbol">📋</span>
+      <small>Hadir Hari Ini</small>
+      <h2 id="hadir">0</h2>
+    </div>
+
+    <div class="stat">
+      <span class="symbol">💰</span>
+      <small>Sudah Bayar Kas</small>
+      <h2 id="lunas">0</h2>
+    </div>
+
+    <div class="stat">
+      <span class="symbol">⏳</span>
+      <small>Belum Bayar Kas</small>
+      <h2 id="belum">0</h2>
+    </div>
+  </section>
+
+  <h3 class="section-title">Menu Administrasi</h3>
+
+  <section class="menu">
+    <button class="menu-item" onclick="bukaMenu('Absensi QR')">
+      <span class="symbol">▦</span>
+      <strong>Absensi QR</strong>
+      <small>Scan QR anggota</small>
+    </button>
+
+    <button class="menu-item" onclick="bukaMenu('Data Anggota')">
+      <span class="symbol">👤</span>
+      <strong>Data Anggota</strong>
+      <small>Database anggota</small>
+    </button>
+
+    <button class="menu-item" onclick="bukaMenu('Uang Kas')">
+      <span class="symbol">💳</span>
+      <strong>Uang Kas</strong>
+      <small>Pembayaran bulanan</small>
+    </button>
+
+    <button class="menu-item" onclick="bukaMenu('Laporan')">
+      <span class="symbol">📊</span>
+      <strong>Laporan</strong>
+      <small>Rekap administrasi</small>
+    </button>
+  </section>
+
+  <section class="notice">
+    <strong>MERPATI PUTIH CIKARANG PERMAI</strong>
+    <p>
+      Sistem informasi administrasi anggota,
+      absensi latihan dan pembayaran uang kas.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Merpati Putih Cikarang Permai
+  <br>Digital Administration System
+</footer>
+
+<script>
+function bukaMenu(nama) {
+  alert("Menu " + nama + " akan kita aktifkan pada tahap berikutnya.");
+}
+</script>
+
+</body>
+</html>
